@@ -11,7 +11,7 @@ interface CtaLinkProps {
 }
 
 const base =
-  "group relative inline-flex min-h-13 items-center justify-center gap-2 overflow-hidden rounded-full px-7 py-3 text-center text-base font-semibold transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
+  "group relative inline-flex min-h-13 items-center justify-center gap-2 overflow-hidden rounded-xl px-6 py-3 text-center text-base font-semibold transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
 
 const variants = {
   primary:

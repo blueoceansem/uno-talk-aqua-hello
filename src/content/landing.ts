@@ -5,6 +5,16 @@ export const SIGNUP_URL: string = "#planos";
 export const DOCS_URL: string = "#";
 export const VSL_EMBED_URL: string = "";
 
+export const navigation = {
+  label: "Navegação principal",
+  items: [
+    { label: "Infraestrutura", href: "#infraestrutura" },
+    { label: "Depoimentos", href: "#depoimentos" },
+    { label: "Planos", href: "#planos" },
+    { label: "Perguntas", href: "#perguntas" },
+  ],
+};
+
 export const hero = {
   eyebrow: "API de WhatsApp para SaaS, revendedores e automações.",
   headlineStart: "API de WhatsApp para você que está cansado de ",
@@ -30,8 +40,7 @@ export const vsl = {
 
 export const pains = {
   headline: "Você paga caro pela API e ainda precisa lidar com conexões caindo?",
-  subheadline:
-    "Seu SaaS não deveria perder margem e tempo técnico para manter números conectados.",
+  subheadline: "Seu SaaS não deveria perder margem e tempo técnico para manter números conectados.",
   items: [
     {
       title: "Cada novo cliente aumenta sua conta.",
@@ -50,8 +59,7 @@ export const pains = {
 };
 
 export const infrastructure = {
-  headline:
-    "Uma infraestrutura para escalar sem transformar cada instância em um problema.",
+  headline: "Uma infraestrutura para escalar sem transformar cada instância em um problema.",
   subheadline: "Mais controle sobre conexões, mensagens e automações em uma única API.",
   items: [
     {

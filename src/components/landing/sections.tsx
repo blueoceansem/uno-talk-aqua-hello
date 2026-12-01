@@ -15,8 +15,6 @@ import {
 import type { LucideIcon } from "lucide-react";
 import type { ReactElement } from "react";
 
-import metaAsset from "@/assets/clique-para-whatsapp.jpg.asset.json";
-import interactiveAsset from "@/assets/elementos-interativos.png.asset.json";
 import logoAsset from "@/assets/unotalk-logo.png.asset.json";
 import {
   Accordion,
@@ -44,7 +42,14 @@ import { Reveal } from "./reveal";
 import { SectionHeading } from "./section-heading";
 
 const painIcons: Array<LucideIcon> = [TrendingUp, Unplug, Headset];
-const infrastructureIcons: Array<LucideIcon> = [Layers, Zap, ListOrdered, Shuffle, Webhook, Workflow];
+const infrastructureIcons: Array<LucideIcon> = [
+  Layers,
+  Zap,
+  ListOrdered,
+  Shuffle,
+  Webhook,
+  Workflow,
+];
 
 function IconTile({ icon: Icon }: { icon: LucideIcon }): ReactElement {
   return (
@@ -56,7 +61,7 @@ function IconTile({ icon: Icon }: { icon: LucideIcon }): ReactElement {
 
 export function VideoSection(): ReactElement {
   return (
-    <section className="relative px-5 py-20 lg:py-28">
+    <section className="landing-paper relative px-5 py-20 lg:py-28">
       <div className="mx-auto max-w-6xl">
         <SectionHeading
           eyebrow={vsl.eyebrow}
@@ -67,8 +72,15 @@ export function VideoSection(): ReactElement {
         <Reveal variant="zoom" className="mx-auto mt-12 max-w-4xl">
           <div className="relative aspect-video overflow-hidden rounded-3xl border border-border bg-gradient-card shadow-frame">
             {VSL_EMBED_URL === "" ? (
-              <div className="absolute inset-0 flex items-center justify-center">
-                <div aria-hidden="true" className="absolute inset-0 bg-grid" />
+              <div className="absolute inset-0 flex items-center justify-center overflow-hidden bg-card">
+                <img
+                  src="/brand-assets/system-integrations.png"
+                  alt="Integrações da UnoTalk com ferramentas de automação e desenvolvimento"
+                  width={397}
+                  height={397}
+                  loading="lazy"
+                  className="size-full object-contain p-8 opacity-90 sm:p-12"
+                />
                 <img
                   src={logoAsset.url}
                   alt=""
@@ -77,7 +89,7 @@ export function VideoSection(): ReactElement {
                   loading="lazy"
                   className="absolute top-6 left-6 h-6 w-auto opacity-80 sm:h-7"
                 />
-                <span className="relative flex size-20 items-center justify-center sm:size-24">
+                <span className="absolute flex size-20 items-center justify-center sm:size-24">
                   <span className="absolute inset-0 animate-ring rounded-full bg-primary" />
                   <span
                     className="absolute inset-0 animate-ring rounded-full bg-primary"
@@ -110,7 +122,7 @@ export function VideoSection(): ReactElement {
 
 export function PainSection(): ReactElement {
   return (
-    <section className="relative border-y border-border bg-surface px-5 py-20 lg:py-28">
+    <section className="landing-aqua relative border-y border-border px-5 py-20 lg:py-28">
       <div className="mx-auto max-w-6xl">
         <SectionHeading headline={pains.headline} subheadline={pains.subheadline} />
 
@@ -136,7 +148,10 @@ export function PainSection(): ReactElement {
 
 export function InfrastructureSection(): ReactElement {
   return (
-    <section className="relative isolate overflow-hidden px-5 py-20 lg:py-28">
+    <section
+      id="infraestrutura"
+      className="landing-grid relative isolate overflow-hidden px-5 py-20 lg:py-28"
+    >
       <div
         aria-hidden="true"
         className="absolute top-1/3 -right-40 -z-10 size-[30rem] animate-glow rounded-full bg-primary/15 blur-[120px]"
@@ -147,10 +162,14 @@ export function InfrastructureSection(): ReactElement {
           subheadline={infrastructure.subheadline}
         />
 
-        <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-12">
           {infrastructure.items.map((item, index) => (
-            <Reveal key={item.title} delay={(index % 3) * 110} className="h-full">
-              <article className="group card-lift flex h-full flex-col rounded-2xl border border-border bg-card p-7">
+            <Reveal
+              key={item.title}
+              delay={(index % 3) * 110}
+              className={cn("h-full lg:col-span-3", index < 2 && "lg:col-span-6")}
+            >
+              <article className="group card-lift flex h-full flex-col rounded-2xl border border-border bg-gradient-card p-7">
                 <IconTile icon={infrastructureIcons[index] ?? Layers} />
                 <h3 className="mt-6 text-xl leading-snug font-semibold">{item.title}</h3>
                 <p className="mt-3 leading-relaxed text-muted-foreground">{item.text}</p>
@@ -159,13 +178,40 @@ export function InfrastructureSection(): ReactElement {
           ))}
         </div>
 
-        <Reveal variant="zoom" className="mx-auto mt-10 max-w-3xl">
+        <div className="mx-auto mt-10 grid max-w-5xl items-center gap-5 md:grid-cols-[1.3fr_0.7fr]">
+          <Reveal variant="left">
+            <div className="overflow-hidden rounded-2xl border border-border bg-card p-2 shadow-frame sm:p-3">
+              <img
+                src="/brand-assets/system-conversations.png"
+                alt="Exemplos de menus, serviços e catálogo em conversas do WhatsApp"
+                width={768}
+                height={256}
+                loading="lazy"
+                className="block h-auto w-full rounded-xl"
+              />
+            </div>
+          </Reveal>
+          <Reveal variant="right" delay={120}>
+            <div className="overflow-hidden rounded-2xl border border-border bg-card p-2 shadow-frame sm:p-3">
+              <img
+                src="/brand-assets/system-paircode.png"
+                alt="Tela de pareamento de dispositivo com código de seis dígitos"
+                width={601}
+                height={464}
+                loading="lazy"
+                className="block h-auto w-full rounded-xl"
+              />
+            </div>
+          </Reveal>
+        </div>
+
+        <Reveal variant="zoom" className="mx-auto mt-5 max-w-3xl">
           <div className="overflow-hidden rounded-2xl border border-border bg-card p-2 shadow-frame sm:p-3">
             <img
-              src={interactiveAsset.url}
-              alt="Telas do sistema com botões, listas de opções e catálogo de produtos em conversas do WhatsApp"
-              width={768}
-              height={256}
+              src="/brand-assets/system-channel-selector.png"
+              alt="Tela de seleção de canais com o WhatsApp selecionado"
+              width={778}
+              height={429}
               loading="lazy"
               className="block h-auto w-full rounded-xl"
             />
@@ -182,7 +228,10 @@ export function InfrastructureSection(): ReactElement {
 
 export function SocialProofSection(): ReactElement {
   return (
-    <section className="relative border-y border-border bg-surface px-5 py-20 lg:py-28">
+    <section
+      id="depoimentos"
+      className="landing-paper landing-paper-right relative border-y border-border px-5 py-20 lg:py-28"
+    >
       <div className="mx-auto max-w-6xl">
         <SectionHeading headline={socialProof.headline} subheadline={socialProof.subheadline} />
 
@@ -193,7 +242,7 @@ export function SocialProofSection(): ReactElement {
               delay={(index % 3) * 110}
               className="w-full sm:w-[calc(50%-0.625rem)] lg:w-[calc(33.333%-0.84rem)]"
             >
-              <figure className="group card-lift flex h-full flex-col rounded-2xl border border-border bg-card p-7">
+              <figure className="group card-lift flex h-full flex-col rounded-2xl border border-border bg-gradient-card p-7">
                 <Quote
                   aria-hidden="true"
                   className="size-8 text-primary transition-transform duration-500 group-hover:-translate-y-1"
@@ -220,7 +269,10 @@ export function SocialProofSection(): ReactElement {
 
 export function PricingSection(): ReactElement {
   return (
-    <section id="planos" className="relative isolate overflow-hidden px-5 py-20 lg:py-28">
+    <section
+      id="planos"
+      className="landing-aqua relative isolate overflow-hidden px-5 py-20 lg:py-28"
+    >
       <div
         aria-hidden="true"
         className="absolute top-1/2 left-1/2 -z-10 size-[36rem] -translate-x-1/2 animate-glow rounded-full bg-primary/15 blur-[130px]"
@@ -288,7 +340,10 @@ export function PricingSection(): ReactElement {
 
 export function FaqSection(): ReactElement {
   return (
-    <section className="relative border-t border-border bg-surface px-5 py-20 lg:py-28">
+    <section
+      id="perguntas"
+      className="landing-paper relative border-t border-border px-5 py-20 lg:py-28"
+    >
       <div className="mx-auto max-w-3xl">
         <SectionHeading headline={faq.headline} />
 
@@ -317,7 +372,7 @@ export function FaqSection(): ReactElement {
 
 export function FinalSection(): ReactElement {
   return (
-    <section className="relative isolate overflow-hidden px-5 py-20 lg:py-28">
+    <section className="landing-waves relative isolate overflow-hidden px-5 py-20 lg:py-28">
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-grid" />
       <div
         aria-hidden="true"
@@ -367,10 +422,10 @@ export function FinalSection(): ReactElement {
           <div className="animate-float">
             <div className="overflow-hidden rounded-3xl border border-primary/30 bg-card p-2 shadow-frame">
               <img
-                src={metaAsset.url}
+                src="/brand-assets/system-meta-ads.png"
                 alt="Anúncio com botão de WhatsApp abrindo uma conversa com opções de atendimento"
-                width={768}
-                height={607}
+                width={848}
+                height={672}
                 loading="lazy"
                 className="block h-auto w-full rounded-2xl"
               />
@@ -384,7 +439,7 @@ export function FinalSection(): ReactElement {
 
 export function SiteFooter(): ReactElement {
   return (
-    <footer className="border-t border-border px-5 py-10">
+    <footer className="landing-footer border-t border-border px-5 py-10">
       <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-5 sm:flex-row">
         <img
           src={logoAsset.url}

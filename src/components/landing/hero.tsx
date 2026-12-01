@@ -1,34 +1,41 @@
-import { Check, ShieldCheck, Zap } from "lucide-react";
+import { Check } from "lucide-react";
 import type { ReactElement } from "react";
 
-import connectorAsset from "@/assets/conector-whatsapp.png.asset.json";
 import logoAsset from "@/assets/unotalk-logo.png.asset.json";
-import { DOCS_URL, SIGNUP_URL, hero } from "@/content/landing";
+import { DOCS_URL, SIGNUP_URL, hero, navigation } from "@/content/landing";
 
 import { CtaLink } from "./cta-link";
 
 export function SiteHeader(): ReactElement {
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-border bg-background/70 backdrop-blur-xl">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5">
+    <header className="fixed inset-x-0 top-0 z-50 px-4 pt-3 sm:pt-5">
+      <div className="mx-auto flex min-h-14 max-w-6xl items-center justify-between gap-3 rounded-2xl border border-border bg-background/85 px-3 shadow-lg backdrop-blur-xl sm:px-5">
         <a href="#topo" className="shrink-0">
           <img
             src={logoAsset.url}
             alt="UnoTalk"
             width={1841}
             height={513}
-            className="h-7 w-auto sm:h-8"
+            className="h-6 w-auto sm:h-7"
           />
         </a>
+        <nav aria-label={navigation.label} className="hidden items-center gap-6 md:flex">
+          {navigation.items.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
         <a
           href={SIGNUP_URL}
-          className="rounded-full bg-gradient-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-all duration-300 hover:-translate-y-0.5 hover:brightness-110 sm:px-5"
+          className="rounded-lg bg-gradient-primary px-3 py-2 text-xs font-semibold text-primary-foreground transition-colors hover:brightness-110 sm:px-4 sm:text-sm"
         >
           {hero.primaryCta}
         </a>
-      </div>
-      <div className="absolute inset-x-0 bottom-0 h-px overflow-hidden">
-        <div className="h-full w-1/4 animate-beam bg-linear-to-r from-transparent via-primary to-transparent" />
       </div>
     </header>
   );
@@ -36,25 +43,21 @@ export function SiteHeader(): ReactElement {
 
 export function Hero(): ReactElement {
   return (
-    <section id="topo" className="relative isolate overflow-hidden pt-28 pb-20 sm:pt-36 lg:pb-28">
-      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-grid" />
-      <div
-        aria-hidden="true"
-        className="absolute top-10 left-1/2 -z-10 size-[38rem] -translate-x-1/2 animate-glow rounded-full bg-primary/20 blur-[120px]"
-      />
+    <section
+      id="topo"
+      className="landing-waves relative isolate overflow-hidden px-5 pt-28 pb-12 sm:pt-32 sm:pb-20"
+    >
+      <div aria-hidden="true" className="hero-atmosphere absolute inset-0 -z-10" />
 
-      <div className="mx-auto grid max-w-6xl items-center gap-14 px-5 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]">
-        <div className="min-w-0">
+      <div className="mx-auto max-w-6xl">
+        <div className="mx-auto max-w-6xl text-center">
           <p className="inline-flex animate-fade-up items-center gap-2.5 rounded-full border border-primary/30 bg-primary/10 px-4 py-1.5 text-sm font-semibold text-primary">
-            <span className="relative flex size-2 shrink-0">
-              <span className="absolute inline-flex size-full animate-ring rounded-full bg-primary" />
-              <span className="relative inline-flex size-2 rounded-full bg-primary" />
-            </span>
+            <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-primary" />
             {hero.eyebrow}
           </p>
 
           <h1
-            className="mt-6 animate-fade-up text-4xl leading-[1.08] font-semibold tracking-tight text-balance sm:text-5xl lg:text-[3.5rem]"
+            className="mx-auto mt-6 animate-fade-up text-[clamp(2.15rem,5.1vw,4.65rem)] leading-[0.99] font-semibold tracking-[-0.065em] text-balance"
             style={{ animationDelay: "100ms" }}
           >
             {hero.headlineStart}
@@ -62,14 +65,14 @@ export function Hero(): ReactElement {
           </h1>
 
           <p
-            className="mt-6 max-w-xl animate-fade-up text-lg leading-relaxed text-muted-foreground"
+            className="mx-auto mt-6 max-w-2xl animate-fade-up text-base leading-relaxed text-muted-foreground sm:text-lg"
             style={{ animationDelay: "200ms" }}
           >
             {hero.subheadline}
           </p>
 
           <div
-            className="mt-9 flex animate-fade-up flex-col gap-3 sm:flex-row"
+            className="mx-auto mt-8 flex max-w-sm animate-fade-up flex-col justify-center gap-3 sm:max-w-none sm:flex-row"
             style={{ animationDelay: "300ms" }}
           >
             <CtaLink href={SIGNUP_URL}>{hero.primaryCta}</CtaLink>
@@ -79,11 +82,11 @@ export function Hero(): ReactElement {
           </div>
 
           <ul
-            className="mt-9 flex animate-fade-up flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-x-6"
+            className="mx-auto mt-8 flex max-w-sm animate-fade-up flex-col justify-center gap-3 sm:max-w-none sm:flex-row sm:flex-wrap sm:gap-x-6"
             style={{ animationDelay: "400ms" }}
           >
             {hero.highlights.map((highlight) => (
-              <li key={highlight} className="flex items-center gap-2 text-sm text-foreground">
+              <li key={highlight} className="flex items-center gap-2 text-sm text-muted-foreground">
                 <span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-primary/15 text-primary">
                   <Check aria-hidden="true" className="size-3" strokeWidth={3} />
                 </span>
@@ -93,36 +96,27 @@ export function Hero(): ReactElement {
           </ul>
         </div>
 
-        <div className="relative animate-fade-up" style={{ animationDelay: "350ms" }}>
-          <div className="animate-float">
-            <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-frame">
-              <div className="flex items-center gap-1.5 border-b border-border px-4 py-3">
-                <span className="size-2.5 rounded-full bg-muted-foreground/40" />
-                <span className="size-2.5 rounded-full bg-muted-foreground/40" />
-                <span className="size-2.5 rounded-full bg-primary" />
+        <div className="relative mx-auto mt-10 max-w-4xl animate-fade-up sm:mt-14">
+          <div aria-hidden="true" className="hero-halo absolute -inset-x-20 -inset-y-12 -z-10" />
+          <div className="rounded-2xl border border-primary/25 bg-foreground/5 p-1.5 shadow-frame backdrop-blur-sm sm:rounded-3xl sm:p-2.5">
+            <div className="overflow-hidden rounded-xl border border-border bg-card sm:rounded-2xl">
+              <div
+                aria-hidden="true"
+                className="flex items-center gap-1.5 border-b border-border px-4 py-3"
+              >
+                <span className="size-1.5 rounded-full bg-muted-foreground/45" />
+                <span className="size-1.5 rounded-full bg-muted-foreground/45" />
+                <span className="size-1.5 rounded-full bg-primary" />
               </div>
               <img
-                src={connectorAsset.url}
+                src="/brand-assets/system-channel-selector.png"
                 alt="Tela do sistema com a escolha de canais e o WhatsApp selecionado"
-                width={768}
-                height={419}
+                width={778}
+                height={429}
                 fetchPriority="high"
                 className="block h-auto w-full"
               />
             </div>
-          </div>
-          <div
-            aria-hidden="true"
-            className="absolute -top-6 -left-4 flex size-14 animate-float-slow items-center justify-center rounded-2xl border border-primary/40 bg-card text-primary shadow-glow sm:-left-8"
-          >
-            <Zap className="size-6" />
-          </div>
-          <div
-            aria-hidden="true"
-            className="absolute -right-3 -bottom-6 flex size-14 animate-float-slow items-center justify-center rounded-2xl border border-primary/40 bg-card text-primary shadow-glow sm:-right-6"
-            style={{ animationDelay: "1.5s" }}
-          >
-            <ShieldCheck className="size-6" />
           </div>
         </div>
       </div>

@@ -78,40 +78,40 @@
 :root {
   color-scheme: dark;
   --radius: 0.875rem;
-  --background: oklch(0.15 0.018 200);
-  --foreground: oklch(0.97 0.008 190);
-  --card: oklch(0.19 0.022 200);
-  --card-foreground: oklch(0.97 0.008 190);
-  --popover: oklch(0.19 0.022 200);
-  --popover-foreground: oklch(0.97 0.008 190);
-  --primary: oklch(0.69 0.115 186);
-  --primary-foreground: oklch(0.14 0.02 200);
-  --primary-glow: oklch(0.82 0.13 178);
-  --secondary: oklch(0.23 0.024 200);
-  --secondary-foreground: oklch(0.97 0.008 190);
-  --muted: oklch(0.23 0.024 200);
-  --muted-foreground: oklch(0.74 0.025 195);
-  --accent: oklch(0.25 0.035 195);
-  --accent-foreground: oklch(0.97 0.008 190);
+  --background: oklch(0.19 0.031 195);
+  --foreground: oklch(0.977 0.01 184);
+  --card: oklch(0.235 0.037 195);
+  --card-foreground: oklch(0.977 0.01 184);
+  --popover: oklch(0.235 0.037 195);
+  --popover-foreground: oklch(0.977 0.01 184);
+  --primary: oklch(0.832 0.116 184);
+  --primary-foreground: oklch(0.185 0.04 192);
+  --primary-glow: oklch(0.895 0.085 186);
+  --secondary: oklch(0.27 0.035 193);
+  --secondary-foreground: oklch(0.977 0.01 184);
+  --muted: oklch(0.27 0.035 193);
+  --muted-foreground: oklch(0.815 0.037 186);
+  --accent: oklch(0.29 0.051 189);
+  --accent-foreground: oklch(0.977 0.01 184);
   --destructive: oklch(0.704 0.191 22.216);
   --destructive-foreground: oklch(0.984 0.003 247.858);
   --border: oklch(1 0 0 / 9%);
   --input: oklch(1 0 0 / 14%);
-  --ring: oklch(0.69 0.115 186);
-  --surface: oklch(0.175 0.02 200);
-  --chart-1: oklch(0.69 0.115 186);
-  --chart-2: oklch(0.82 0.13 178);
+  --ring: oklch(0.832 0.116 184);
+  --surface: oklch(0.21 0.041 194);
+  --chart-1: oklch(0.832 0.116 184);
+  --chart-2: oklch(0.895 0.085 186);
   --chart-3: oklch(0.769 0.188 70.08);
   --chart-4: oklch(0.627 0.265 303.9);
   --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.19 0.022 200);
-  --sidebar-foreground: oklch(0.97 0.008 190);
-  --sidebar-primary: oklch(0.69 0.115 186);
-  --sidebar-primary-foreground: oklch(0.14 0.02 200);
-  --sidebar-accent: oklch(0.25 0.035 195);
-  --sidebar-accent-foreground: oklch(0.97 0.008 190);
+  --sidebar: oklch(0.235 0.037 195);
+  --sidebar-foreground: oklch(0.977 0.01 184);
+  --sidebar-primary: oklch(0.832 0.116 184);
+  --sidebar-primary-foreground: oklch(0.185 0.04 192);
+  --sidebar-accent: oklch(0.29 0.051 189);
+  --sidebar-accent-foreground: oklch(0.977 0.01 184);
   --sidebar-border: oklch(1 0 0 / 9%);
-  --sidebar-ring: oklch(0.69 0.115 186);
+  --sidebar-ring: oklch(0.832 0.116 184);
   --gradient-primary: linear-gradient(120deg, var(--primary), var(--primary-glow));
   --gradient-card: linear-gradient(
     160deg,
@@ -135,11 +135,89 @@
 
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 6rem;
   }
 }
 
 /* ---------- Landing page motion and surfaces ---------- */
+
+.landing-aqua,
+.landing-grid,
+.landing-waves {
+  background-color: oklch(0.32 0.073 191);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.landing-aqua {
+  background-image: url("/brand-assets/bg-aqua-texture.png");
+}
+
+.landing-grid {
+  background-image: url("/brand-assets/bg-aqua-grid.png");
+}
+
+.landing-waves {
+  background-image: url("/brand-assets/bg-aqua-waves.png");
+  background-attachment: fixed;
+}
+
+.landing-paper {
+  color-scheme: light;
+  --paper-highlight-position: 20% 12%;
+  --foreground: oklch(0.235 0.044 196);
+  --card: oklch(0.99 0.006 185);
+  --muted-foreground: oklch(0.405 0.041 195);
+  --primary: oklch(0.455 0.087 190);
+  --primary-glow: oklch(0.51 0.095 189);
+  --primary-foreground: oklch(0.99 0.006 185);
+  --border: oklch(0.29 0.064 191 / 20%);
+  --input: oklch(0.29 0.064 191 / 30%);
+  --ring: var(--primary);
+  --gradient-primary: linear-gradient(120deg, var(--primary), var(--primary-glow));
+  --gradient-card: linear-gradient(160deg, oklch(0.954 0.019 185), var(--card) 58%);
+  color: var(--foreground);
+  background-color: oklch(0.96 0.012 185);
+  background-image: url("/brand-assets/bg-paper-logo.png");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.landing-paper-right {
+  --paper-highlight-position: 88% 20%;
+  background-image: url("/brand-assets/bg-paper-mark.png");
+}
+
+.landing-footer {
+  background: oklch(0.215 0.046 194);
+}
+
+.hero-atmosphere {
+  background: linear-gradient(oklch(0.13 0.035 198 / 58%), oklch(0.18 0.045 195 / 35%));
+}
+
+@media (max-width: 767px) {
+  .landing-waves {
+    background-attachment: scroll;
+  }
+}
+
+.hero-halo {
+  background:
+    radial-gradient(
+      ellipse 45% 64% at 84% 35%,
+      color-mix(in oklab, var(--primary) 30%, transparent),
+      transparent 76%
+    ),
+    radial-gradient(
+      ellipse 55% 70% at 16% 36%,
+      color-mix(in oklab, var(--primary-glow) 28%, transparent),
+      transparent 80%
+    );
+  filter: blur(32px);
+}
 
 @keyframes fade-up {
   from {
@@ -185,15 +263,6 @@
   }
 }
 
-@keyframes beam {
-  from {
-    transform: translateX(-100%);
-  }
-  to {
-    transform: translateX(400%);
-  }
-}
-
 @utility animate-fade-up {
   animation: fade-up 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
@@ -214,14 +283,18 @@
   animation: ring-out 2.4s cubic-bezier(0.2, 0.7, 0.2, 1) infinite;
 }
 
-@utility animate-beam {
-  animation: beam 5s linear infinite;
-}
-
 @utility bg-grid {
   background-image:
-    linear-gradient(to right, color-mix(in oklab, var(--foreground) 6%, transparent) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in oklab, var(--foreground) 6%, transparent) 1px, transparent 1px);
+    linear-gradient(
+      to right,
+      color-mix(in oklab, var(--foreground) 6%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in oklab, var(--foreground) 6%, transparent) 1px,
+      transparent 1px
+    );
   background-size: 56px 56px;
   mask-image: radial-gradient(ellipse 75% 65% at 50% 30%, black 20%, transparent 75%);
 }
@@ -300,6 +373,7 @@
   *,
   *::before,
   *::after {
+    animation-delay: 0ms !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
   }
