@@ -1,14 +1,24 @@
-# Welcome to your Lovable project
+# Uno Talk Aqua Hello
+
+uero que você crie uma LP para saas, baseado nesse lote de criativos que eu mandei como referencia e usando a risca, se mudar nada dessa copy:
+
+Quero a LP com o [tema que preferir, escuro, claro ou seguindo a logo, e adicionando as telas do sistema nas partes que fazer sentido com o contexto.
+
+A fonte deve ser DM sans semobold e regular
+
+Adicione animaçoes nos elementos e cards ao longo da LP para ficar mais dinamico.
 
 This project was built with [Lovable](https://lovable.dev).
 
+**Live app**: https://uno-talk-aqua-hello.lovable.app
+
 ## Build with Lovable
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
+Continue developing this project in the [Lovable editor](https://lovable.dev/projects/b3e5fb10-2449-44b3-98d3-ff63fcd5deac).
 
 - **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
+- **Stay in sync**: every change made in Lovable is committed straight to this repository.
+- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
 
 ## Development
 
@@ -20,10 +30,3 @@ cd <repository-name>
 npm i
 npm run dev
 ```
-
-## Built with
-
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
