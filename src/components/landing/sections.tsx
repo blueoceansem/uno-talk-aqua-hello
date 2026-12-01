@@ -22,13 +22,6 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
-} from "@/components/ui/carousel";
-import {
   DOCS_URL,
   SIGNUP_URL,
   VSL_EMBED_URL,
@@ -213,29 +206,33 @@ export function ClientCasesSection(): ReactElement {
       aria-label={clientCases.label}
       className="landing-paper landing-paper-right relative border-y border-border px-5 py-10 sm:py-12"
     >
-      <div className="mx-auto max-w-6xl">
-        <Reveal className="mx-auto max-w-6xl px-10 sm:px-14">
-          <Carousel opts={{ align: "start", loop: true }}>
-            <CarouselContent className="items-center">
-              {clientCases.items.map((client) => (
-                <CarouselItem
-                  key={client.name}
-                  className="basis-1/2 sm:basis-1/3 md:basis-1/4 lg:basis-1/5"
+      <div className="mx-auto max-w-7xl">
+        <Reveal className="mx-auto max-w-7xl">
+          <div className="client-marquee overflow-hidden">
+            <div className="client-marquee-track flex w-max">
+              {[false, true].map((isDuplicate) => (
+                <div
+                  key={isDuplicate ? "duplicate" : "original"}
+                  aria-hidden={isDuplicate}
+                  className="client-marquee-copy flex shrink-0 items-center gap-10 pr-10 sm:gap-14 sm:pr-14"
                 >
-                  <figure className="group flex h-28 items-center justify-center px-4 sm:px-6">
-                    <img
-                      src={client.logo}
-                      alt={client.name}
-                      loading="lazy"
-                      className="max-h-20 w-auto max-w-full object-contain transition-transform duration-500 group-hover:scale-105"
-                    />
-                  </figure>
-                </CarouselItem>
+                  {clientCases.items.map((client) => (
+                    <figure
+                      key={`${isDuplicate ? "duplicate" : "original"}-${client.name}`}
+                      className="group flex h-28 w-36 shrink-0 items-center justify-center sm:w-44"
+                    >
+                      <img
+                        src={client.logo}
+                        alt={isDuplicate ? "" : client.name}
+                        loading="lazy"
+                        className="max-h-20 w-auto max-w-full object-contain transition-transform duration-500 group-hover:scale-105"
+                      />
+                    </figure>
+                  ))}
+                </div>
               ))}
-            </CarouselContent>
-            <CarouselPrevious className="left-0 border-border bg-card text-foreground hover:bg-accent" />
-            <CarouselNext className="right-0 border-border bg-card text-foreground hover:bg-accent" />
-          </Carousel>
+            </div>
+          </div>
         </Reveal>
       </div>
     </section>

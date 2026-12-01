@@ -359,6 +359,25 @@
   transform: none;
 }
 
+@keyframes client-logo-marquee {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.client-marquee {
+  mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+}
+
+.client-marquee-track {
+  animation: client-logo-marquee 36s linear infinite;
+  will-change: transform;
+}
+
+.client-marquee:hover .client-marquee-track {
+  animation-play-state: paused;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -368,6 +387,20 @@
     opacity: 1;
     transform: none;
     transition: none;
+  }
+
+  .client-marquee {
+    overflow-x: auto;
+    mask-image: none;
+  }
+
+  .client-marquee-track {
+    animation: none;
+    transform: none;
+  }
+
+  .client-marquee-copy[aria-hidden="true"] {
+    display: none;
   }
 
   *,
