@@ -70,25 +70,10 @@ export function VideoSection(): ReactElement {
         />
 
         <Reveal variant="zoom" className="mx-auto mt-12 max-w-4xl">
-          <div className="relative flex min-h-80 items-center justify-center overflow-hidden">
+          <div className="relative aspect-video overflow-hidden rounded-3xl border border-border bg-card/80 shadow-frame">
             {VSL_EMBED_URL === "" ? (
               <div className="absolute inset-0 flex items-center justify-center overflow-hidden">
-                <img
-                  src="/brand-assets/system-integrations.png"
-                  alt="Integrações da UnoTalk com ferramentas de automação e desenvolvimento"
-                  width={397}
-                  height={397}
-                  loading="lazy"
-                  className="h-auto w-full max-w-sm opacity-90"
-                />
-                <img
-                  src={logoAsset.url}
-                  alt=""
-                  width={1841}
-                  height={513}
-                  loading="lazy"
-                  className="absolute top-6 left-6 h-6 w-auto opacity-80 sm:h-7"
-                />
+                <div aria-hidden="true" className="absolute inset-0 bg-grid opacity-50" />
                 <span className="absolute flex size-20 items-center justify-center sm:size-24">
                   <span className="absolute inset-0 animate-ring rounded-full bg-primary" />
                   <span
@@ -201,12 +186,12 @@ export function InfrastructureSection(): ReactElement {
           </Reveal>
         </div>
 
-        <Reveal variant="zoom" className="mx-auto mt-5 max-w-3xl">
+        <Reveal variant="zoom" className="mx-auto mt-8 max-w-sm">
           <img
-            src="/brand-assets/system-channel-selector.png"
-            alt="Tela de seleção de canais com o WhatsApp selecionado"
-            width={778}
-            height={429}
+            src="/brand-assets/system-integrations.png"
+            alt="Integrações da UnoTalk com ferramentas de automação e desenvolvimento"
+            width={397}
+            height={397}
             loading="lazy"
             className="block h-auto w-full"
           />
@@ -297,7 +282,7 @@ export function PricingSection(): ReactElement {
                   {plan.pricePrefix === "" ? null : (
                     <span className="w-full text-sm text-muted-foreground">{plan.pricePrefix}</span>
                   )}
-                  <span className="text-5xl font-semibold tracking-tight sm:text-6xl">
+                  <span className="text-5xl leading-[1.15] font-semibold tracking-tight sm:text-6xl">
                     {plan.price}
                   </span>
                   <span className="text-lg text-muted-foreground">{plan.priceSuffix}</span>
@@ -376,7 +361,7 @@ export function FinalSection(): ReactElement {
       <div className="mx-auto grid max-w-6xl items-center gap-14 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
         <div className="min-w-0">
           <Reveal>
-            <h2 className="text-3xl leading-tight font-semibold tracking-tight text-balance sm:text-4xl lg:text-5xl lg:leading-[1.1]">
+            <h2 className="text-3xl leading-[1.15] font-semibold tracking-tight text-balance sm:text-4xl lg:text-5xl">
               {finalCall.headline}
             </h2>
             <p className="mt-5 text-lg leading-relaxed text-muted-foreground">

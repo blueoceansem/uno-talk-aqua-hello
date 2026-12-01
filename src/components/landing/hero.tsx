@@ -57,7 +57,7 @@ export function Hero(): ReactElement {
           </p>
 
           <h1
-            className="mx-auto mt-6 animate-fade-up text-[clamp(2.15rem,5.1vw,4.65rem)] leading-[0.99] font-semibold tracking-[-0.065em] text-balance"
+            className="mx-auto mt-6 animate-fade-up text-[clamp(2.15rem,5.1vw,4.65rem)] leading-[1.06] font-semibold tracking-[-0.055em] text-balance"
             style={{ animationDelay: "100ms" }}
           >
             {hero.headlineStart}
