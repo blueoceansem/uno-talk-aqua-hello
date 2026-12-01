@@ -4,7 +4,6 @@ import {
   Layers,
   ListOrdered,
   Play,
-  Quote,
   Shuffle,
   TrendingUp,
   Unplug,
@@ -33,13 +32,13 @@ import {
   DOCS_URL,
   SIGNUP_URL,
   VSL_EMBED_URL,
+  clientCases,
   faq,
   finalCall,
   hero,
   infrastructure,
   pains,
   pricing,
-  socialProof,
   vsl,
 } from "@/content/landing";
 import { cn } from "@/lib/utils";
@@ -207,48 +206,29 @@ export function InfrastructureSection(): ReactElement {
   );
 }
 
-export function SocialProofSection(): ReactElement {
+export function ClientCasesSection(): ReactElement {
   return (
     <section
       id="depoimentos"
-      className="landing-paper landing-paper-right relative border-y border-border px-5 py-20 lg:py-28"
+      aria-label={clientCases.label}
+      className="landing-paper landing-paper-right relative border-y border-border px-5 py-10 sm:py-12"
     >
       <div className="mx-auto max-w-6xl">
-        <SectionHeading headline={socialProof.headline} subheadline={socialProof.subheadline} />
-
-        <Reveal className="mx-auto mt-14 max-w-6xl px-10 sm:px-14">
+        <Reveal className="mx-auto max-w-6xl px-10 sm:px-14">
           <Carousel opts={{ align: "start", loop: true }}>
-            <CarouselContent>
-              {socialProof.items.map((person) => (
-                <CarouselItem key={person.name} className="md:basis-1/2 lg:basis-1/3">
-                  <figure className="group card-lift flex h-full min-h-96 flex-col rounded-3xl border border-border bg-gradient-card p-7">
-                    <div className="flex items-center justify-between gap-4">
-                      <img
-                        src={person.avatar}
-                        alt={person.name}
-                        width={500}
-                        height={500}
-                        loading="lazy"
-                        className="size-16 shrink-0 rounded-2xl object-cover"
-                      />
-                      <img
-                        src={person.logo}
-                        alt=""
-                        loading="lazy"
-                        className="h-10 max-w-28 object-contain object-right"
-                      />
-                    </div>
-                    <Quote
-                      aria-hidden="true"
-                      className="mt-8 size-8 text-primary transition-transform duration-500 group-hover:-translate-y-1"
+            <CarouselContent className="items-center">
+              {clientCases.items.map((client) => (
+                <CarouselItem
+                  key={client.name}
+                  className="basis-1/2 sm:basis-1/3 md:basis-1/4 lg:basis-1/5"
+                >
+                  <figure className="group flex h-28 items-center justify-center px-4 sm:px-6">
+                    <img
+                      src={client.logo}
+                      alt={client.name}
+                      loading="lazy"
+                      className="max-h-20 w-auto max-w-full object-contain transition-transform duration-500 group-hover:scale-105"
                     />
-                    <blockquote className="mt-4 flex-1 text-lg leading-relaxed text-foreground">
-                      {person.text}
-                    </blockquote>
-                    <figcaption className="mt-6 border-t border-border pt-5">
-                      <p className="font-semibold">{person.name}</p>
-                      <p className="text-sm text-primary">{person.role}</p>
-                    </figcaption>
                   </figure>
                 </CarouselItem>
               ))}
@@ -256,10 +236,6 @@ export function SocialProofSection(): ReactElement {
             <CarouselPrevious className="left-0 border-border bg-card text-foreground hover:bg-accent" />
             <CarouselNext className="right-0 border-border bg-card text-foreground hover:bg-accent" />
           </Carousel>
-        </Reveal>
-
-        <Reveal className="mt-12 flex justify-center">
-          <CtaLink href={SIGNUP_URL}>{socialProof.cta}</CtaLink>
         </Reveal>
       </div>
     </section>

@@ -90,47 +90,70 @@ export const infrastructure = {
   cta: "Testar minha integração grátis por 7 dias",
 };
 
-export const socialProof = {
-  headline: "Quem utiliza a UnoTalk já conhece a diferença.",
-  subheadline: "Veja o que profissionais relatam sobre a experiência com a plataforma.",
+export const clientCases = {
+  label: "Cases e clientes da UnoTalk",
   items: [
     {
-      name: "Fabrício Lino",
-      role: "CEO",
-      text: "Recomenda a UnoTalk e destaca sua satisfação com a API.",
-      avatar: "/cases/fabricio-lino.png",
-      logo: "/cases/e-consorcio.png",
+      name: "Toyota",
+      logo: "/clients/toyota.png",
     },
     {
-      name: "Márcio Mourão",
-      role: "Professor",
-      text: "Relata uma integração com o Mautic funcionando bem e elogia o suporte.",
-      avatar: "/cases/marcio-mourao.jpg",
-      logo: "/cases/portal-da-producao.png",
+      name: "Havan",
+      logo: "/clients/havan.png",
     },
     {
-      name: "Yuri Gomes",
-      role: "CEO",
-      text: "Destaca novas possibilidades para reconstruir seus serviços utilizando a API.",
-      avatar: "/cases/yuri-gomes.jpg",
-      logo: "/cases/organus.png",
+      name: "Megamatte",
+      logo: "/clients/megamatte.png",
     },
     {
-      name: "Anderson Tamborim",
-      role: "Diretor",
-      text: "Relata que a plataforma atendeu às suas expectativas.",
-      avatar: "/cases/anderson-tamborim.png",
-      logo: "/cases/anderson-tamborim-logo.png",
+      name: "Cris Franklin",
+      logo: "/clients/cris-franklin.png",
     },
     {
-      name: "Karytonn Dev",
-      role: "Programador",
-      text: "Destaca estabilidade, rapidez e qualidade do suporte em uma aplicação crítica.",
-      avatar: "/cases/karytonn-dev.jpg",
-      logo: "/cases/karytonn-dev-logo.png",
+      name: "Reclame Aqui",
+      logo: "/clients/reclame-aqui.png",
+    },
+    {
+      name: "Barsi Investimentos",
+      logo: "/clients/barsi-investimentos.png",
+    },
+    {
+      name: "Honda",
+      logo: "/clients/honda.png",
+    },
+    {
+      name: "Keeta",
+      logo: "/clients/keeta.png",
+    },
+    {
+      name: "Nina Saúde",
+      logo: "/clients/nina-saude.png",
+    },
+    {
+      name: "VintePila",
+      logo: "/clients/vintepila.png",
+    },
+    {
+      name: "Takeat",
+      logo: "/clients/takeat.png",
+    },
+    {
+      name: "Gyra+",
+      logo: "/clients/gyra.png",
+    },
+    {
+      name: "Natec",
+      logo: "/clients/natec.png",
+    },
+    {
+      name: "Green Software",
+      logo: "/clients/client-logo.png",
+    },
+    {
+      name: "Vamo Nessa",
+      logo: "/clients/vamo-nessa.png",
     },
   ],
-  cta: "Quero testar a UnoTalk por 7 dias",
 };
 
 export const pricing = {

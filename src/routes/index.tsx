@@ -9,7 +9,7 @@ import {
   PainSection,
   PricingSection,
   SiteFooter,
-  SocialProofSection,
+  ClientCasesSection,
   VideoSection,
 } from "@/components/landing/sections";
 
@@ -39,7 +39,7 @@ function Index(): ReactElement {
       <SiteHeader />
       <main>
         <Hero />
-        <SocialProofSection />
+        <ClientCasesSection />
         <VideoSection />
         <PainSection />
         <InfrastructureSection />
