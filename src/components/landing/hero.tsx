@@ -98,26 +98,14 @@ export function Hero(): ReactElement {
 
         <div className="relative mx-auto mt-10 max-w-4xl animate-fade-up sm:mt-14">
           <div aria-hidden="true" className="hero-halo absolute -inset-x-20 -inset-y-12 -z-10" />
-          <div className="rounded-2xl border border-primary/25 bg-foreground/5 p-1.5 shadow-frame backdrop-blur-sm sm:rounded-3xl sm:p-2.5">
-            <div className="overflow-hidden rounded-xl border border-border bg-card sm:rounded-2xl">
-              <div
-                aria-hidden="true"
-                className="flex items-center gap-1.5 border-b border-border px-4 py-3"
-              >
-                <span className="size-1.5 rounded-full bg-muted-foreground/45" />
-                <span className="size-1.5 rounded-full bg-muted-foreground/45" />
-                <span className="size-1.5 rounded-full bg-primary" />
-              </div>
-              <img
-                src="/brand-assets/system-channel-selector.png"
-                alt="Tela do sistema com a escolha de canais e o WhatsApp selecionado"
-                width={778}
-                height={429}
-                fetchPriority="high"
-                className="block h-auto w-full"
-              />
-            </div>
-          </div>
+          <img
+            src="/brand-assets/system-channel-selector.png"
+            alt="Tela do sistema com a escolha de canais e o WhatsApp selecionado"
+            width={778}
+            height={429}
+            fetchPriority="high"
+            className="mx-auto block h-auto w-full"
+          />
         </div>
       </div>
     </section>

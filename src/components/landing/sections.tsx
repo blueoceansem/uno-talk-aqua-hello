@@ -70,16 +70,16 @@ export function VideoSection(): ReactElement {
         />
 
         <Reveal variant="zoom" className="mx-auto mt-12 max-w-4xl">
-          <div className="relative aspect-video overflow-hidden rounded-3xl border border-border bg-gradient-card shadow-frame">
+          <div className="relative flex min-h-80 items-center justify-center overflow-hidden">
             {VSL_EMBED_URL === "" ? (
-              <div className="absolute inset-0 flex items-center justify-center overflow-hidden bg-card">
+              <div className="absolute inset-0 flex items-center justify-center overflow-hidden">
                 <img
                   src="/brand-assets/system-integrations.png"
                   alt="Integrações da UnoTalk com ferramentas de automação e desenvolvimento"
                   width={397}
                   height={397}
                   loading="lazy"
-                  className="size-full object-contain p-8 opacity-90 sm:p-12"
+                  className="h-auto w-full max-w-sm opacity-90"
                 />
                 <img
                   src={logoAsset.url}
@@ -180,42 +180,36 @@ export function InfrastructureSection(): ReactElement {
 
         <div className="mx-auto mt-10 grid max-w-5xl items-center gap-5 md:grid-cols-[1.3fr_0.7fr]">
           <Reveal variant="left">
-            <div className="overflow-hidden rounded-2xl border border-border bg-card p-2 shadow-frame sm:p-3">
-              <img
-                src="/brand-assets/system-conversations.png"
-                alt="Exemplos de menus, serviços e catálogo em conversas do WhatsApp"
-                width={768}
-                height={256}
-                loading="lazy"
-                className="block h-auto w-full rounded-xl"
-              />
-            </div>
+            <img
+              src="/brand-assets/system-conversations.png"
+              alt="Exemplos de menus, serviços e catálogo em conversas do WhatsApp"
+              width={768}
+              height={256}
+              loading="lazy"
+              className="block h-auto w-full"
+            />
           </Reveal>
           <Reveal variant="right" delay={120}>
-            <div className="overflow-hidden rounded-2xl border border-border bg-card p-2 shadow-frame sm:p-3">
-              <img
-                src="/brand-assets/system-paircode.png"
-                alt="Tela de pareamento de dispositivo com código de seis dígitos"
-                width={601}
-                height={464}
-                loading="lazy"
-                className="block h-auto w-full rounded-xl"
-              />
-            </div>
+            <img
+              src="/brand-assets/system-paircode.png"
+              alt="Tela de pareamento de dispositivo com código de seis dígitos"
+              width={601}
+              height={464}
+              loading="lazy"
+              className="block h-auto w-full"
+            />
           </Reveal>
         </div>
 
         <Reveal variant="zoom" className="mx-auto mt-5 max-w-3xl">
-          <div className="overflow-hidden rounded-2xl border border-border bg-card p-2 shadow-frame sm:p-3">
-            <img
-              src="/brand-assets/system-channel-selector.png"
-              alt="Tela de seleção de canais com o WhatsApp selecionado"
-              width={778}
-              height={429}
-              loading="lazy"
-              className="block h-auto w-full rounded-xl"
-            />
-          </div>
+          <img
+            src="/brand-assets/system-channel-selector.png"
+            alt="Tela de seleção de canais com o WhatsApp selecionado"
+            width={778}
+            height={429}
+            loading="lazy"
+            className="block h-auto w-full"
+          />
         </Reveal>
 
         <Reveal className="mt-12 flex justify-center">
@@ -420,16 +414,14 @@ export function FinalSection(): ReactElement {
 
         <Reveal variant="right" className="mx-auto w-full max-w-md lg:max-w-none">
           <div className="animate-float">
-            <div className="overflow-hidden rounded-3xl border border-primary/30 bg-card p-2 shadow-frame">
-              <img
-                src="/brand-assets/system-meta-ads.png"
-                alt="Anúncio com botão de WhatsApp abrindo uma conversa com opções de atendimento"
-                width={848}
-                height={672}
-                loading="lazy"
-                className="block h-auto w-full rounded-2xl"
-              />
-            </div>
+            <img
+              src="/brand-assets/system-meta-ads.png"
+              alt="Anúncio com botão de WhatsApp abrindo uma conversa com opções de atendimento"
+              width={848}
+              height={672}
+              loading="lazy"
+              className="block h-auto w-full"
+            />
           </div>
         </Reveal>
       </div>
