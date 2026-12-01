@@ -23,6 +23,13 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel";
+import {
   DOCS_URL,
   SIGNUP_URL,
   VSL_EMBED_URL,
@@ -90,7 +97,7 @@ export function VideoSection(): ReactElement {
                 src={VSL_EMBED_URL}
                 title={vsl.eyebrow}
                 loading="lazy"
-                allow="accelerometer; encrypted-media; picture-in-picture; fullscreen"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
                 className="absolute inset-0 size-full"
               />
             )}
@@ -147,13 +154,9 @@ export function InfrastructureSection(): ReactElement {
           subheadline={infrastructure.subheadline}
         />
 
-        <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-12">
+        <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {infrastructure.items.map((item, index) => (
-            <Reveal
-              key={item.title}
-              delay={(index % 3) * 110}
-              className={cn("h-full lg:col-span-3", index < 2 && "lg:col-span-6")}
-            >
+            <Reveal key={item.title} delay={(index % 3) * 110} className="h-full">
               <article className="group card-lift flex h-full flex-col rounded-2xl border border-border bg-gradient-card p-7">
                 <IconTile icon={infrastructureIcons[index] ?? Layers} />
                 <h3 className="mt-6 text-xl leading-snug font-semibold">{item.title}</h3>
@@ -163,8 +166,8 @@ export function InfrastructureSection(): ReactElement {
           ))}
         </div>
 
-        <div className="mx-auto mt-10 grid max-w-5xl items-center gap-5 md:grid-cols-[1.3fr_0.7fr]">
-          <Reveal variant="left">
+        <div className="mx-auto mt-12 grid max-w-5xl items-center gap-6 md:grid-cols-12">
+          <Reveal variant="left" className="md:col-span-7">
             <img
               src="/brand-assets/system-conversations.png"
               alt="Exemplos de menus, serviços e catálogo em conversas do WhatsApp"
@@ -174,7 +177,7 @@ export function InfrastructureSection(): ReactElement {
               className="block h-auto w-full"
             />
           </Reveal>
-          <Reveal variant="right" delay={120}>
+          <Reveal variant="right" delay={120} className="mx-auto w-full max-w-md md:col-span-5">
             <img
               src="/brand-assets/system-paircode.png"
               alt="Tela de pareamento de dispositivo com código de seis dígitos"
@@ -184,18 +187,17 @@ export function InfrastructureSection(): ReactElement {
               className="block h-auto w-full"
             />
           </Reveal>
+          <Reveal variant="zoom" delay={180} className="mx-auto w-full max-w-sm md:col-span-12">
+            <img
+              src="/brand-assets/system-integrations.png"
+              alt="Integrações da UnoTalk com ferramentas de automação e desenvolvimento"
+              width={397}
+              height={397}
+              loading="lazy"
+              className="block h-auto w-full"
+            />
+          </Reveal>
         </div>
-
-        <Reveal variant="zoom" className="mx-auto mt-8 max-w-sm">
-          <img
-            src="/brand-assets/system-integrations.png"
-            alt="Integrações da UnoTalk com ferramentas de automação e desenvolvimento"
-            width={397}
-            height={397}
-            loading="lazy"
-            className="block h-auto w-full"
-          />
-        </Reveal>
 
         <Reveal className="mt-12 flex justify-center">
           <CtaLink href={SIGNUP_URL}>{infrastructure.cta}</CtaLink>
@@ -214,29 +216,47 @@ export function SocialProofSection(): ReactElement {
       <div className="mx-auto max-w-6xl">
         <SectionHeading headline={socialProof.headline} subheadline={socialProof.subheadline} />
 
-        <div className="mt-14 flex flex-wrap justify-center gap-5">
-          {socialProof.items.map((person, index) => (
-            <Reveal
-              key={person.name}
-              delay={(index % 3) * 110}
-              className="w-full sm:w-[calc(50%-0.625rem)] lg:w-[calc(33.333%-0.84rem)]"
-            >
-              <figure className="group card-lift flex h-full flex-col rounded-2xl border border-border bg-gradient-card p-7">
-                <Quote
-                  aria-hidden="true"
-                  className="size-8 text-primary transition-transform duration-500 group-hover:-translate-y-1"
-                />
-                <blockquote className="mt-5 flex-1 text-lg leading-relaxed text-foreground">
-                  {person.text}
-                </blockquote>
-                <figcaption className="mt-6 border-t border-border pt-5">
-                  <p className="font-semibold">{person.name}</p>
-                  <p className="text-sm text-primary">{person.role}</p>
-                </figcaption>
-              </figure>
-            </Reveal>
-          ))}
-        </div>
+        <Reveal className="mx-auto mt-14 max-w-6xl px-10 sm:px-14">
+          <Carousel opts={{ align: "start", loop: true }}>
+            <CarouselContent>
+              {socialProof.items.map((person) => (
+                <CarouselItem key={person.name} className="md:basis-1/2 lg:basis-1/3">
+                  <figure className="group card-lift flex h-full min-h-96 flex-col rounded-3xl border border-border bg-gradient-card p-7">
+                    <div className="flex items-center justify-between gap-4">
+                      <img
+                        src={person.avatar}
+                        alt={person.name}
+                        width={500}
+                        height={500}
+                        loading="lazy"
+                        className="size-16 shrink-0 rounded-2xl object-cover"
+                      />
+                      <img
+                        src={person.logo}
+                        alt=""
+                        loading="lazy"
+                        className="h-10 max-w-28 object-contain object-right"
+                      />
+                    </div>
+                    <Quote
+                      aria-hidden="true"
+                      className="mt-8 size-8 text-primary transition-transform duration-500 group-hover:-translate-y-1"
+                    />
+                    <blockquote className="mt-4 flex-1 text-lg leading-relaxed text-foreground">
+                      {person.text}
+                    </blockquote>
+                    <figcaption className="mt-6 border-t border-border pt-5">
+                      <p className="font-semibold">{person.name}</p>
+                      <p className="text-sm text-primary">{person.role}</p>
+                    </figcaption>
+                  </figure>
+                </CarouselItem>
+              ))}
+            </CarouselContent>
+            <CarouselPrevious className="left-0 border-border bg-card text-foreground hover:bg-accent" />
+            <CarouselNext className="right-0 border-border bg-card text-foreground hover:bg-accent" />
+          </Carousel>
+        </Reveal>
 
         <Reveal className="mt-12 flex justify-center">
           <CtaLink href={SIGNUP_URL}>{socialProof.cta}</CtaLink>

@@ -39,10 +39,10 @@ function Index(): ReactElement {
       <SiteHeader />
       <main>
         <Hero />
+        <SocialProofSection />
         <VideoSection />
         <PainSection />
         <InfrastructureSection />
-        <SocialProofSection />
         <PricingSection />
         <FaqSection />
         <FinalSection />

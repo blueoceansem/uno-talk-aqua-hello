@@ -3,7 +3,7 @@
 // Destinations for the calls to action. Replace once the real links are known.
 export const SIGNUP_URL: string = "#planos";
 export const DOCS_URL: string = "#";
-export const VSL_EMBED_URL: string = "";
+export const VSL_EMBED_URL: string = "https://www.youtube-nocookie.com/embed/ea9LPqGfc-E";
 
 export const navigation = {
   label: "Navegação principal",
@@ -98,26 +98,36 @@ export const socialProof = {
       name: "Fabrício Lino",
       role: "CEO",
       text: "Recomenda a UnoTalk e destaca sua satisfação com a API.",
+      avatar: "/cases/fabricio-lino.png",
+      logo: "/cases/e-consorcio.png",
     },
     {
       name: "Márcio Mourão",
       role: "Professor",
       text: "Relata uma integração com o Mautic funcionando bem e elogia o suporte.",
+      avatar: "/cases/marcio-mourao.jpg",
+      logo: "/cases/portal-da-producao.png",
     },
     {
       name: "Yuri Gomes",
       role: "CEO",
       text: "Destaca novas possibilidades para reconstruir seus serviços utilizando a API.",
+      avatar: "/cases/yuri-gomes.jpg",
+      logo: "/cases/organus.png",
     },
     {
       name: "Anderson Tamborim",
       role: "Diretor",
       text: "Relata que a plataforma atendeu às suas expectativas.",
+      avatar: "/cases/anderson-tamborim.png",
+      logo: "/cases/anderson-tamborim-logo.png",
     },
     {
       name: "Karytonn Dev",
       role: "Programador",
       text: "Destaca estabilidade, rapidez e qualidade do suporte em uma aplicação crítica.",
+      avatar: "/cases/karytonn-dev.jpg",
+      logo: "/cases/karytonn-dev-logo.png",
     },
   ],
   cta: "Quero testar a UnoTalk por 7 dias",
