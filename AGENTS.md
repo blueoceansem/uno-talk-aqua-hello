@@ -52,3 +52,9 @@ belong to this project, so change one only when the user asks for a different
 standard. Only Oxlint loads `tools/oxlint/`, `@cloudflare/oxlint-config`,
 `@oxlint/plugins` and `oxlint-tsgolint`, so keep them even when a tool reports
 them unused.
+
+## Landing page structure
+
+- All marketing copy and CTA destinations live in `src/content/landing.ts`; components only render it. Why: the client's copy must stay verbatim and be editable in one place.
+- Sections live in `src/components/landing/`; scroll animations go through `Reveal` (`reveal.tsx`) plus the motion utilities in `src/styles.css`. Why: one animation system that respects reduced motion.
+- The theme is dark-only: colours are defined once in `:root` in `src/styles.css`, with no `.dark` block. Why: the brand logo is made for dark backgrounds.
