@@ -139,6 +139,10 @@
   }
 }
 
+#lovable-badge {
+  display: none !important;
+}
+
 /* ---------- Landing page motion and surfaces ---------- */
 
 .landing-aqua,

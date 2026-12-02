@@ -1,8 +1,8 @@
-import { Check } from "lucide-react";
+import { Check, Play } from "lucide-react";
 import type { ReactElement } from "react";
 
 import logoAsset from "@/assets/unotalk-logo.png.asset.json";
-import { DOCS_URL, SIGNUP_URL, hero, navigation } from "@/content/landing";
+import { DOCS_URL, SIGNUP_URL, VSL_EMBED_URL, hero, navigation, vsl } from "@/content/landing";
 
 import { CtaLink } from "./cta-link";
 
@@ -96,16 +96,51 @@ export function Hero(): ReactElement {
           </ul>
         </div>
 
-        <div className="relative mx-auto mt-10 max-w-4xl animate-fade-up sm:mt-14">
+        <div
+          className="relative mx-auto mt-10 max-w-5xl animate-fade-up sm:mt-14"
+          style={{ animationDelay: "500ms" }}
+        >
           <div aria-hidden="true" className="hero-halo absolute -inset-x-20 -inset-y-12 -z-10" />
-          <img
-            src="/brand-assets/system-channel-selector.png"
-            alt="Tela do sistema com a escolha de canais e o WhatsApp selecionado"
-            width={778}
-            height={429}
-            fetchPriority="high"
-            className="mx-auto block h-auto w-full"
-          />
+          <div className="relative aspect-video overflow-hidden rounded-2xl border border-border bg-card/80 shadow-frame sm:rounded-3xl">
+            {VSL_EMBED_URL === "" ? (
+              <div className="absolute inset-0 flex items-center justify-center overflow-hidden">
+                <div aria-hidden="true" className="absolute inset-0 bg-grid opacity-50" />
+                <span className="absolute flex size-20 items-center justify-center sm:size-24">
+                  <span className="absolute inset-0 animate-ring rounded-full bg-primary" />
+                  <span
+                    className="absolute inset-0 animate-ring rounded-full bg-primary"
+                    style={{ animationDelay: "1.2s" }}
+                  />
+                  <span className="relative flex size-full items-center justify-center rounded-full bg-gradient-primary text-primary-foreground shadow-glow">
+                    <Play aria-hidden="true" className="size-8 translate-x-0.5 fill-current" />
+                  </span>
+                </span>
+              </div>
+            ) : (
+              <iframe
+                src={VSL_EMBED_URL}
+                title={vsl.eyebrow}
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
+                allowFullScreen
+                className="absolute inset-0 size-full"
+              />
+            )}
+          </div>
+
+          <div className="mx-auto mt-8 max-w-3xl text-center">
+            <p className="text-sm font-semibold tracking-[0.18em] text-primary uppercase">
+              {vsl.eyebrow}
+            </p>
+            <h2 className="mt-4 text-2xl leading-tight font-semibold tracking-tight text-balance sm:text-3xl lg:text-4xl">
+              {vsl.headline}
+            </h2>
+            <p className="mt-4 text-base leading-relaxed text-pretty text-muted-foreground sm:text-lg">
+              {vsl.subheadline}
+            </p>
+            <div className="mt-6 flex justify-center">
+              <CtaLink href={SIGNUP_URL}>{vsl.cta}</CtaLink>
+            </div>
+          </div>
         </div>
       </div>
     </section>

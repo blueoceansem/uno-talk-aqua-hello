@@ -3,7 +3,6 @@ import {
   Headset,
   Layers,
   ListOrdered,
-  Play,
   Shuffle,
   TrendingUp,
   Unplug,
@@ -24,7 +23,6 @@ import {
 import {
   DOCS_URL,
   SIGNUP_URL,
-  VSL_EMBED_URL,
   clientCases,
   faq,
   finalCall,
@@ -32,7 +30,6 @@ import {
   infrastructure,
   pains,
   pricing,
-  vsl,
 } from "@/content/landing";
 import { cn } from "@/lib/utils";
 
@@ -58,52 +55,6 @@ function IconTile({ icon: Icon }: { icon: LucideIcon }): ReactElement {
   );
 }
 
-export function VideoSection(): ReactElement {
-  return (
-    <section className="landing-paper relative px-5 py-20 lg:py-28">
-      <div className="mx-auto max-w-6xl">
-        <SectionHeading
-          eyebrow={vsl.eyebrow}
-          headline={vsl.headline}
-          subheadline={vsl.subheadline}
-        />
-
-        <Reveal variant="zoom" className="mx-auto mt-12 max-w-4xl">
-          <div className="relative aspect-video overflow-hidden rounded-3xl border border-border bg-card/80 shadow-frame">
-            {VSL_EMBED_URL === "" ? (
-              <div className="absolute inset-0 flex items-center justify-center overflow-hidden">
-                <div aria-hidden="true" className="absolute inset-0 bg-grid opacity-50" />
-                <span className="absolute flex size-20 items-center justify-center sm:size-24">
-                  <span className="absolute inset-0 animate-ring rounded-full bg-primary" />
-                  <span
-                    className="absolute inset-0 animate-ring rounded-full bg-primary"
-                    style={{ animationDelay: "1.2s" }}
-                  />
-                  <span className="relative flex size-full items-center justify-center rounded-full bg-gradient-primary text-primary-foreground shadow-glow">
-                    <Play aria-hidden="true" className="size-8 translate-x-0.5 fill-current" />
-                  </span>
-                </span>
-              </div>
-            ) : (
-              <iframe
-                src={VSL_EMBED_URL}
-                title={vsl.eyebrow}
-                loading="lazy"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
-                className="absolute inset-0 size-full"
-              />
-            )}
-          </div>
-        </Reveal>
-
-        <Reveal className="mt-10 flex justify-center">
-          <CtaLink href={SIGNUP_URL}>{vsl.cta}</CtaLink>
-        </Reveal>
-      </div>
-    </section>
-  );
-}
-
 export function PainSection(): ReactElement {
   return (
     <section className="landing-aqua relative border-y border-border px-5 py-20 lg:py-28">
@@ -125,75 +76,32 @@ export function PainSection(): ReactElement {
         <Reveal className="mt-12 flex justify-center">
           <CtaLink href={SIGNUP_URL}>{pains.cta}</CtaLink>
         </Reveal>
-      </div>
-    </section>
-  );
-}
 
-export function InfrastructureSection(): ReactElement {
-  return (
-    <section
-      id="infraestrutura"
-      className="landing-grid relative isolate overflow-hidden px-5 py-20 lg:py-28"
-    >
-      <div
-        aria-hidden="true"
-        className="absolute top-1/3 -right-40 -z-10 size-[30rem] animate-glow rounded-full bg-primary/15 blur-[120px]"
-      />
-      <div className="mx-auto max-w-6xl">
-        <SectionHeading
-          headline={infrastructure.headline}
-          subheadline={infrastructure.subheadline}
-        />
+        <div
+          id="infraestrutura"
+          className="mt-20 scroll-mt-24 border-t border-border pt-20 lg:mt-28 lg:pt-28"
+        >
+          <SectionHeading
+            headline={infrastructure.headline}
+            subheadline={infrastructure.subheadline}
+          />
 
-        <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {infrastructure.items.map((item, index) => (
-            <Reveal key={item.title} delay={(index % 3) * 110} className="h-full">
-              <article className="group card-lift flex h-full flex-col rounded-2xl border border-border bg-gradient-card p-7">
-                <IconTile icon={infrastructureIcons[index] ?? Layers} />
-                <h3 className="mt-6 text-xl leading-snug font-semibold">{item.title}</h3>
-                <p className="mt-3 leading-relaxed text-muted-foreground">{item.text}</p>
-              </article>
-            </Reveal>
-          ))}
-        </div>
+          <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {infrastructure.items.map((item, index) => (
+              <Reveal key={item.title} delay={(index % 3) * 110} className="h-full">
+                <article className="group card-lift flex h-full flex-col rounded-2xl border border-border bg-gradient-card p-7">
+                  <IconTile icon={infrastructureIcons[index] ?? Layers} />
+                  <h3 className="mt-6 text-xl leading-snug font-semibold">{item.title}</h3>
+                  <p className="mt-3 leading-relaxed text-muted-foreground">{item.text}</p>
+                </article>
+              </Reveal>
+            ))}
+          </div>
 
-        <div className="mx-auto mt-12 grid max-w-5xl items-center gap-6 md:grid-cols-12">
-          <Reveal variant="left" className="md:col-span-7">
-            <img
-              src="/brand-assets/system-conversations.png"
-              alt="Exemplos de menus, serviços e catálogo em conversas do WhatsApp"
-              width={768}
-              height={256}
-              loading="lazy"
-              className="block h-auto w-full"
-            />
-          </Reveal>
-          <Reveal variant="right" delay={120} className="mx-auto w-full max-w-md md:col-span-5">
-            <img
-              src="/brand-assets/system-paircode.png"
-              alt="Tela de pareamento de dispositivo com código de seis dígitos"
-              width={601}
-              height={464}
-              loading="lazy"
-              className="block h-auto w-full"
-            />
-          </Reveal>
-          <Reveal variant="zoom" delay={180} className="mx-auto w-full max-w-sm md:col-span-12">
-            <img
-              src="/brand-assets/system-integrations.png"
-              alt="Integrações da UnoTalk com ferramentas de automação e desenvolvimento"
-              width={397}
-              height={397}
-              loading="lazy"
-              className="block h-auto w-full"
-            />
+          <Reveal className="mt-12 flex justify-center">
+            <CtaLink href={SIGNUP_URL}>{infrastructure.cta}</CtaLink>
           </Reveal>
         </div>
-
-        <Reveal className="mt-12 flex justify-center">
-          <CtaLink href={SIGNUP_URL}>{infrastructure.cta}</CtaLink>
-        </Reveal>
       </div>
     </section>
   );

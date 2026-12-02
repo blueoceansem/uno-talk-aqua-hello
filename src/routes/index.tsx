@@ -5,12 +5,10 @@ import { Hero, SiteHeader } from "@/components/landing/hero";
 import {
   FaqSection,
   FinalSection,
-  InfrastructureSection,
   PainSection,
   PricingSection,
   SiteFooter,
   ClientCasesSection,
-  VideoSection,
 } from "@/components/landing/sections";
 
 const title = "UnoTalk — API de WhatsApp para SaaS, revendedores e automações";
@@ -40,9 +38,7 @@ function Index(): ReactElement {
       <main>
         <Hero />
         <ClientCasesSection />
-        <VideoSection />
         <PainSection />
-        <InfrastructureSection />
         <PricingSection />
         <FaqSection />
         <FinalSection />
