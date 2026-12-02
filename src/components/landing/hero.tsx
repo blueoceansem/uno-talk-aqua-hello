@@ -1,8 +1,8 @@
-import { Check, Play } from "lucide-react";
+import { Play } from "lucide-react";
 import type { ReactElement } from "react";
 
 import logoAsset from "@/assets/unotalk-logo.png.asset.json";
-import { DOCS_URL, SIGNUP_URL, VSL_EMBED_URL, hero, navigation, vsl } from "@/content/landing";
+import { SIGNUP_URL, VSL_EMBED_URL, hero, navigation, vsl } from "@/content/landing";
 
 import { CtaLink } from "./cta-link";
 
@@ -34,7 +34,7 @@ export function SiteHeader(): ReactElement {
           href={SIGNUP_URL}
           className="rounded-lg bg-gradient-primary px-3 py-2 text-xs font-semibold text-primary-foreground transition-colors hover:brightness-110 sm:px-4 sm:text-sm"
         >
-          {hero.primaryCta}
+          {hero.headerCta}
         </a>
       </div>
     </header>
@@ -50,50 +50,57 @@ export function Hero(): ReactElement {
       <div aria-hidden="true" className="hero-atmosphere absolute inset-0 -z-10" />
 
       <div className="mx-auto max-w-6xl">
-        <div className="mx-auto max-w-6xl text-center">
-          <p className="inline-flex animate-fade-up items-center gap-2.5 rounded-full border border-primary/30 bg-primary/10 px-4 py-1.5 text-sm font-semibold text-primary">
-            <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-primary" />
-            {hero.eyebrow}
-          </p>
+        <div className="grid items-center gap-9 lg:grid-cols-[1.35fr_1fr] lg:gap-14">
+          <div className="min-w-0">
+            <p className="inline-flex animate-fade-up items-center gap-2.5 rounded-full border border-primary/30 bg-primary/10 px-4 py-1.5 text-sm font-semibold text-primary">
+              <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-primary" />
+              {hero.eyebrow}
+            </p>
 
-          <h1
-            className="mx-auto mt-6 animate-fade-up text-[clamp(2.15rem,5.1vw,4.65rem)] leading-[1.06] font-semibold tracking-[-0.055em] text-balance"
-            style={{ animationDelay: "100ms" }}
-          >
-            {hero.headlineStart}
-            <strong className="font-bold text-[#31cfa8]">{hero.headlineHighlight}</strong>
-          </h1>
+            <h1
+              className="mt-6 animate-fade-up text-[clamp(2.4rem,5vw,4.65rem)] leading-[1.06] font-semibold tracking-[-0.055em] text-balance"
+              style={{ animationDelay: "100ms" }}
+            >
+              {hero.headlineStart}
+              <strong className="font-bold text-[#31cfa8]">{hero.headlineHighlight}</strong>
+            </h1>
 
-          <p
-            className="mx-auto mt-6 max-w-2xl animate-fade-up text-base leading-relaxed text-muted-foreground sm:text-lg"
-            style={{ animationDelay: "200ms" }}
-          >
-            {hero.subheadline}
-          </p>
+            <p
+              className="mt-6 max-w-xl animate-fade-up text-base leading-relaxed text-pretty text-muted-foreground sm:text-lg"
+              style={{ animationDelay: "200ms" }}
+            >
+              {hero.subheadline}
+            </p>
 
-          <div
-            className="mx-auto mt-8 flex max-w-sm animate-fade-up flex-col justify-center gap-3 sm:max-w-none sm:flex-row"
-            style={{ animationDelay: "300ms" }}
-          >
-            <CtaLink href={SIGNUP_URL}>{hero.primaryCta}</CtaLink>
-            <CtaLink href={DOCS_URL} variant="outline">
-              {hero.secondaryCta}
-            </CtaLink>
+            <div className="mt-8 animate-fade-up" style={{ animationDelay: "300ms" }}>
+              <CtaLink href={SIGNUP_URL}>{hero.primaryCta}</CtaLink>
+            </div>
           </div>
 
-          <ul
-            className="mx-auto mt-8 flex max-w-sm animate-fade-up flex-col justify-center gap-3 sm:max-w-none sm:flex-row sm:flex-wrap sm:gap-x-6"
-            style={{ animationDelay: "400ms" }}
+          <div
+            className="relative min-w-0 animate-fade-up rounded-3xl border border-primary/30 bg-card/90 p-6 shadow-frame sm:p-9"
+            style={{ animationDelay: "250ms" }}
           >
-            {hero.highlights.map((highlight) => (
-              <li key={highlight} className="flex items-center gap-2 text-sm text-muted-foreground">
-                <span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-primary/15 text-primary">
-                  <Check aria-hidden="true" className="size-3" strokeWidth={3} />
-                </span>
-                {highlight}
-              </li>
-            ))}
-          </ul>
+            <p className="text-sm font-medium text-muted-foreground">
+              {hero.availability.qualifier}
+            </p>
+            <p className="mt-3 text-[clamp(3.75rem,8vw,7rem)] leading-none font-bold tracking-[-0.08em] text-[#31cfa8] tabular-nums">
+              {hero.availability.value}
+            </p>
+            <p className="mt-3 text-base text-foreground sm:text-lg">
+              {hero.availability.caption}
+            </p>
+
+            <div className="mt-7 border-t border-border pt-5">
+              <p className="text-sm font-medium text-muted-foreground">
+                {hero.availability.instancesLabel}
+              </p>
+              <div
+                aria-hidden="true"
+                className="mt-3 h-5 rounded-sm bg-[linear-gradient(90deg,#31cfa8_0_84%,transparent_84%)] bg-[length:6.25%_100%] forced-colors:hidden"
+              />
+            </div>
+          </div>
         </div>
 
         <div
