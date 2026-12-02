@@ -16,18 +16,19 @@ export const navigation = {
 };
 
 export const hero = {
-  eyebrow: "API de WhatsApp para SaaS, revendedores e automações.",
-  headlineStart: "API de WhatsApp para você que está cansado de ",
-  headlineHighlight: "pagar caro por cada número conectado.",
+  eyebrow: "API de WhatsApp · para SaaS, revendedores e automações",
+  headlineStart: "A API de WhatsApp que ",
+  headlineHighlight: "não para sua operação",
   subheadline:
-    "Reduza em até 30% as quedas de conexão dos seus números com uma infraestrutura semelhante à API oficial, escalonamento automático, filas de mensagens e proxy rotativo. Economize até 70% por instância, conforme o volume contratado.",
-  primaryCta: "Testar grátis por 7 dias",
-  secondaryCta: "Ver documentação da API",
-  highlights: [
-    "Até 70% de desconto por volume",
-    "Infraestrutura para reduzir interrupções",
-    "Teste grátis por 7 dias",
-  ],
+    "Instâncias isoladas, filas de mensagens e recursos dedicados para manter suas automações rodando mesmo em alta demanda.",
+  primaryCta: "Teste por 7 dias",
+  headerCta: "Testar grátis por 7 dias",
+  availability: {
+    value: "99,4%",
+    caption: "de disponibilidade nos últimos 12 meses",
+    qualifier: "Dados simulados",
+    instancesLabel: "Instâncias",
+  },
 };
 
 export const vsl = {
