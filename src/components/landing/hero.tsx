@@ -61,7 +61,7 @@ export function Hero(): ReactElement {
             style={{ animationDelay: "100ms" }}
           >
             {hero.headlineStart}
-            <span className="text-gradient">{hero.headlineHighlight}</span>
+            <strong className="font-bold text-[#31cfa8]">{hero.headlineHighlight}</strong>
           </h1>
 
           <p
