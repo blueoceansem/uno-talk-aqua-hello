@@ -1,7 +1,7 @@
 // Landing page copy, kept verbatim from the client's brief. Do not reword.
 
 // Destinations for the calls to action. Replace once the real links are known.
-export const SIGNUP_URL: string = "#planos";
+export const SIGNUP_URL: string = "https://painel.uzapi.com.br/sign-in";
 export const DOCS_URL: string = "#";
 export const VSL_EMBED_URL: string = "https://www.youtube-nocookie.com/embed/ea9LPqGfc-E";
 
